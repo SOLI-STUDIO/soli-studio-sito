@@ -178,3 +178,4 @@ DATI DEL VENDITORE (15 dicembre 2026)
 - Ragione sociale, RUC e sede si inseriscono nel Pannello > Ordini > "Dati del venditore e per il pagamento"
   (salvati sul dispositivo) e compaiono SOLO in fondo all'email di conferma che mandi tu.
 - Pagina "Note legali" eliminata (testo conservato in supabase/note_legali_rimosse.json).
+.
