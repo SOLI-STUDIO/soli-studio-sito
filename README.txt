@@ -179,3 +179,4 @@ DATI DEL VENDITORE (15 dicembre 2026)
   (salvati sul dispositivo) e compaiono SOLO in fondo all'email di conferma che mandi tu.
 - Pagina "Note legali" eliminata (testo conservato in supabase/note_legali_rimosse.json).
 .
+.
