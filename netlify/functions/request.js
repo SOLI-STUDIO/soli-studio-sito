@@ -120,17 +120,18 @@ function ownerEmail(r, base) {
 }
 
 async function sendEmails(r, base) {
-  const user = process.env.GMAIL_USER, pass = process.env.GMAIL_APP_PASSWORD;
-  if (!user || !pass) return false;
+  const user = (process.env.GMAIL_USER || "").trim();
+  const pass = (process.env.GMAIL_APP_PASSWORD || "").replace(/\s+/g, ""); // Google la mostra con spazi: li togliamo
+  if (!user || !pass) { console.error("[email] GMAIL_USER o GMAIL_APP_PASSWORD mancanti"); return false; }
   let nodemailer;
-  try { nodemailer = require("nodemailer"); } catch (e) { return false; }
+  try { nodemailer = require("nodemailer"); } catch (e) { console.error("[email] nodemailer non installato"); return false; }
   try {
     const tx = nodemailer.createTransport({ service: "gmail", auth: { user, pass } });
     const c = customerEmail(r, base), o = ownerEmail(r, base);
     await tx.sendMail({ from: '"SOLI STUDIO" <' + user + ">", to: r.customer_email, replyTo: user, subject: c.subject, text: c.text, html: c.html });
-    try { await tx.sendMail({ from: '"SOLI STUDIO – sito" <' + user + ">", to: user, replyTo: r.customer_email, subject: o.subject, text: o.text }); } catch (e) { /* l'avviso a te non blocca */ }
+    try { await tx.sendMail({ from: '"SOLI STUDIO – sito" <' + user + ">", to: user, replyTo: r.customer_email, subject: o.subject, text: o.text }); } catch (e) { console.error("[email] avviso al negozio non inviato:", e && (e.code || ""), e && e.message); }
     return true;
-  } catch (e) { return false; }
+  } catch (e) { console.error("[email] invio fallito:", e && (e.code || ""), e && (e.responseCode || ""), e && e.message); return false; }
 }
 
 exports.handler = async (event) => {
