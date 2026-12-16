@@ -1,0 +1,98 @@
+{
+ "title": {
+  "it": "Note legali",
+  "en": "Legal notice"
+ },
+ "sections": [
+  {
+   "h": {
+    "it": "Chi gestisce il sito",
+    "en": "Who runs this site"
+   },
+   "p": {
+    "it": "Questo sito è gestito da SOLI STUDIO – [RAGIONE SOCIALE], RUC [NUMERO RUC], [SEDE LEGALE]. Per qualsiasi informazione scrivi a solii.studioo@gmail.com.",
+    "en": "This site is run by SOLI STUDIO – [RAGIONE SOCIALE], RUC [NUMERO RUC], [SEDE LEGALE]. For any information write to solii.studioo@gmail.com."
+   }
+  },
+  {
+   "h": {
+    "it": "Uso del sito",
+    "en": "Use of the site"
+   },
+   "p": {
+    "it": "Puoi navigare e acquistare sul sito per uso personale. Non è consentito usarlo per scopi illeciti, tentare di accedere ad aree riservate o ai dati di altri utenti, né compromettere il suo funzionamento e la sua sicurezza.",
+    "en": "You may browse and buy on the site for personal use. You may not use it for unlawful purposes, try to access restricted areas or other users’ data, or interfere with its operation and security."
+   }
+  },
+  {
+   "h": {
+    "it": "Foto e testi",
+    "en": "Photos and texts"
+   },
+   "p": {
+    "it": "Foto, testi, disegni e il logo pubblicati sul sito sono opere di SOLI STUDIO e sono protetti dal diritto d’autore. Puoi guardarli e condividere i link alle pagine, ma non puoi copiarli, modificarli, ripubblicarli o usarli a fini commerciali senza autorizzazione scritta.",
+    "en": "Photos, texts, drawings and the logo published on the site are works of SOLI STUDIO and are protected by copyright. You may view them and share links to the pages, but you may not copy, modify, republish or use them commercially without written permission."
+   }
+  },
+  {
+   "h": {
+    "it": "Intelligenza artificiale e raccolta automatica",
+    "en": "Artificial intelligence and automated collection"
+   },
+   "p": {
+    "it": "SOLI STUDIO non autorizza la raccolta automatica dei contenuti del sito (scraping, crawling, estrazione di testi e dati) né il loro uso per addestrare o migliorare sistemi di intelligenza artificiale. Questa riserva vale anche ai sensi dell’art. 70-quater della legge italiana sul diritto d’autore ed è indicata anche nel file robots.txt del sito.",
+    "en": "SOLI STUDIO does not authorise automated collection of the site’s content (scraping, crawling, text and data mining) or its use to train or improve artificial intelligence systems. This reservation also applies under Article 70-quater of Italian copyright law and is stated in the site’s robots.txt file."
+   }
+  },
+  {
+   "h": {
+    "it": "Come sono mostrati i prodotti",
+    "en": "How products are shown"
+   },
+   "p": {
+    "it": "Cerco di descrivere e fotografare ogni prodotto nel modo più fedele possibile. I colori possono apparire diversi a seconda dello schermo e ogni pezzo fatto a mano può avere piccole differenze. Per l’acquisto fanno fede le caratteristiche indicate nella scheda del prodotto.",
+    "en": "I try to describe and photograph every product as faithfully as possible. Colours may look different depending on your screen and each handmade piece may vary slightly. For purchases, the features stated on the product page apply."
+   }
+  },
+  {
+   "h": {
+    "it": "Link esterni",
+    "en": "External links"
+   },
+   "p": {
+    "it": "Il sito contiene link ad altri siti, come Instagram. Non controllo i loro contenuti: quando li apri valgono le loro condizioni e informative.",
+    "en": "The site contains links to other sites, such as Instagram. I do not control their content: when you open them, their own terms and notices apply."
+   }
+  },
+  {
+   "h": {
+    "it": "Acquisti, privacy e cookie",
+    "en": "Purchases, privacy and cookies"
+   },
+   "p": {
+    "it": "Gli acquisti sono regolati dai Termini e condizioni e dalla pagina Spedizioni e resi, che prevalgono su queste note in caso di differenze. Il trattamento dei dati personali è descritto nella Privacy Policy e nella Cookie Policy.",
+    "en": "Purchases are governed by the Terms and conditions and the Shipping and returns page, which prevail over this notice in case of differences. Personal data processing is described in the Privacy Policy and Cookie Policy."
+   }
+  },
+  {
+   "h": {
+    "it": "Legge applicabile",
+    "en": "Governing law"
+   },
+   "p": {
+    "it": "Per la legge applicabile e il giudice competente valgono le stesse regole dei Termini e condizioni. Se sei un consumatore restano sempre salvi i diritti che la legge non permette di limitare e il giudice del luogo in cui vivi.",
+    "en": "Governing law and jurisdiction follow the Terms and conditions. If you are a consumer, the rights the law does not allow to be limited and the courts where you live always remain available to you."
+   }
+  },
+  {
+   "h": {
+    "it": "Aggiornamento",
+    "en": "Last updated"
+   },
+   "p": {
+    "it": "Ultimo aggiornamento: 5 dicembre 2026.",
+    "en": "Last updated: 5 December 2026."
+   }
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "soli-studio-sito",
+  "private": true,
+  "description": "SOLI STUDIO – sito. Netlify installa queste dipendenze per le funzioni (invio email).",
+  "dependencies": {
+    "nodemailer": "^6.9.16"
+  }
+}

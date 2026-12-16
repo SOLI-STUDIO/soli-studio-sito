@@ -121,7 +121,7 @@ FUNZIONE DI RECESSO (art. 54-bis Codice del Consumo) – 4 dicembre 2026
 - DA FARE UNA VOLTA:
   1. Supabase SQL Editor: eseguire supabase/migrations/20261204_withdrawals.sql
   2. Netlify: Forms > Enable form detection, poi fare un nuovo deploy.
-     Poi Forms > Form notifications > Add notification > Email: soli.studioo@gmail.com
+     Poi Forms > Form notifications > Add notification > Email: solii.studioo@gmail.com
      (cosi ricevi un'email per ogni recesso).
 - Dopo ogni recesso: rispondere al cliente (pulsante "Rispondi" nel pannello) con le istruzioni.
 
@@ -148,3 +148,33 @@ DA FARE UNA VOLTA
    controllare Pannello > Ordini e Il mio account, poi CANCELLARE la variabile (altrimenti
    chiunque potrebbe creare ordini senza pagare). Gli ordini di prova sono segnati "ORDINE DI PROVA".
 4. Il pagamento vero (2Checkout) si collega in checkout.js nel punto indicato "Pagamento".
+
+
+RICHIESTE AL POSTO DEI PAGAMENTI (15 dicembre 2026)
+- Sul sito NON si paga. Carrello = "La tua richiesta" -> "Inizia la tua richiesta" -> modulo -> "Invia richiesta".
+- Spedizione fissa Italia 6,90 EUR per richiesta (FLAT_SHIP_IT in index.html, SHIPPING_FLAT_IT in netlify/functions/request.js).
+- Dopo l'invio, in automatico via Gmail: email di riepilogo al cliente + email di avviso a te.
+- Pannello > Ordini:
+  * "Dati per il pagamento" (IBAN, BIC, intestatario, PayPal) salvati sul dispositivo.
+  * "Prepara email di conferma": data inizio, tempi, totale -> si apre la tua app di posta con l'email
+    gia scritta (disclaimer, totale, scadenza 7 giorni lavorativi, bonifico/PayPal, fattura). La richiesta
+    diventa "Confermata - in attesa di pagamento".
+  * "Segna come pagata" -> "Pagata - in lavorazione".
+  * Le richieste non pagate entro la scadenza diventano ROSSE: "Annulla (scaduta) e avvisa".
+- Stati: Richiesta ricevuta, Confermata, Pagata - in lavorazione, Spedita, Consegnata, Annullata, Rimborsata.
+
+DA FARE UNA VOLTA
+1. Supabase SQL Editor: eseguire supabase/migrations/20261215_requests.sql
+2. Google: attivare la Verifica in due passaggi su solii.studioo@gmail.com, poi creare una
+   "Password per le app" (myaccount.google.com/apppasswords).
+3. Netlify > Environment variables: SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY,
+   GMAIL_USER (solii.studioo@gmail.com), GMAIL_APP_PASSWORD (la password per le app). Poi nuovo deploy.
+4. La vecchia funzione checkout.js non serve piu (sostituita da request.js).
+
+
+DATI DEL VENDITORE (15 dicembre 2026)
+- Sul sito NON compaiono ragione sociale, RUC e sede legale. Footer: "SOLI STUDIO · email".
+- Privacy: titolare "Alessia Soli, che opera con il marchio SOLI STUDIO" + email.
+- Ragione sociale, RUC e sede si inseriscono nel Pannello > Ordini > "Dati del venditore e per il pagamento"
+  (salvati sul dispositivo) e compaiono SOLO in fondo all'email di conferma che mandi tu.
+- Pagina "Note legali" eliminata (testo conservato in supabase/note_legali_rimosse.json).

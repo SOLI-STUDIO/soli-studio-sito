@@ -1,0 +1,32 @@
+{
+ "shipping": {
+  "h": {
+   "it": "Pattern digitali",
+   "en": "Digital patterns"
+  },
+  "p": {
+   "it": "La consegna automatica dei pattern PDF non è ancora attiva. Quando lo sarà, prima dell’acquisto ti verrà chiesto il consenso espresso all’avvio immediato del download e la presa d’atto che, con il download, perdi il diritto di recesso.",
+   "en": "Automatic delivery of PDF patterns is not active yet. When it is, before purchase you will be asked for your express consent to start the download immediately and to acknowledge that you lose the right of withdrawal once the download starts."
+  }
+ },
+ "terms": {
+  "h": {
+   "it": "Pattern digitali",
+   "en": "Digital patterns"
+  },
+  "p": {
+   "it": "I pattern PDF sono per uso personale dell’acquirente. Non è consentito riprodurli, distribuirli, pubblicarli o rivenderli, in tutto o in parte, senza autorizzazione scritta.",
+   "en": "PDF patterns are for the buyer’s personal use. They may not be reproduced, distributed, published or resold, in whole or in part, without written permission."
+  }
+ },
+ "legal": {
+  "h": {
+   "it": "Foto, testi e pattern",
+   "en": "Photos, texts and patterns"
+  },
+  "p": {
+   "it": "Foto, testi, disegni, il logo e i pattern pubblicati o venduti sul sito sono opere di SOLI STUDIO e sono protetti dal diritto d’autore. Puoi guardarli e condividere i link alle pagine, ma non puoi copiarli, modificarli, ripubblicarli o usarli a fini commerciali senza autorizzazione scritta.\nChi acquista un pattern lo può usare per realizzare pezzi per sé; non può condividere, rivendere o pubblicare il file o il suo contenuto.",
+   "en": "Photos, texts, drawings, the logo and the patterns published or sold on the site are works of SOLI STUDIO and are protected by copyright. You may view them and share links to the pages, but you may not copy, modify, republish or use them commercially without written permission.\nBuyers of a pattern may use it to make pieces for themselves; they may not share, resell or publish the file or its content."
+  }
+ }
+}
