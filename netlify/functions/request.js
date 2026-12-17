@@ -71,6 +71,7 @@ function customerEmail(r, base) {
     note: "Your message",
     questions: "Questions? Reply to this email or message me on Instagram: " + INSTAGRAM,
     track: "To follow your piece, create an account on the site and link it with this code and your email: " + base + "/#account",
+    trackAcc: "You can follow your piece in My account: " + base + "/#account",
     bye: "See you soon,"
   } : {
     subject: "Ho ricevuto la tua idea – " + r.code,
@@ -83,6 +84,7 @@ function customerEmail(r, base) {
     note: "Il tuo messaggio",
     questions: "Domande? Rispondi a questa email o scrivimi su Instagram: " + INSTAGRAM,
     track: "Per seguire la tua opera, crea un account sul sito e collegala con questo codice e la tua email: " + base + "/#account",
+    trackAcc: "Puoi seguire la tua opera in Il mio account: " + base + "/#account",
     bye: "A presto,"
   };
   const a = r.shipping_address;
@@ -94,7 +96,7 @@ function customerEmail(r, base) {
     L.next, "",
     L.addr + ": " + [a.line1, a.postal_code + " " + a.city + " (" + a.province + ")", "Italia"].join(", "),
     ...(r.message ? ["", L.note + ": " + r.message] : []),
-    "", L.questions, L.track, "", L.bye, "SOLI STUDIO"
+    "", L.questions, (r.user_id ? L.trackAcc : L.track), "", L.bye, "SOLI STUDIO"
   ];
   const text = lines.join("\n");
   const html = '<div style="font-family:Georgia,serif;color:#243a55;font-size:15px;line-height:1.6;max-width:560px">' +
@@ -140,7 +142,7 @@ exports.handler = async (event) => {
   const SB = (process.env.SUPABASE_URL || "").replace(/\/$/, "");
   const ANON = process.env.SUPABASE_ANON_KEY;
   const SERVICE = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!SB || !ANON || !SERVICE) return json(500, { error: "requests_not_configured" });
+  if (!SB || !ANON || !SERVICE) { console.error("[richiesta] chiavi mancanti:", !SB ? "SUPABASE_URL" : "", !ANON ? "SUPABASE_ANON_KEY" : "", !SERVICE ? "SUPABASE_SERVICE_ROLE_KEY" : ""); return json(500, { error: "requests_not_configured" }); }
 
   let input;
   try { input = JSON.parse(event.body || "{}"); } catch (e) { return json(400, { error: "bad_request" }); }
@@ -164,7 +166,7 @@ exports.handler = async (event) => {
   try {
     const since = new Date(Date.now() - 3600 * 1000).toISOString();
     const r = await fetch(SB + "/rest/v1/orders?select=id&customer_email=eq." + encodeURIComponent(customer.email) + "&created_at=gte." + encodeURIComponent(since), {
-      headers: { apikey: SERVICE, Authorization: "Bearer " + SERVICE }
+      headers: { apikey: SERVICE }
     });
     const rows = r.ok ? await r.json() : [];
     if (Array.isArray(rows) && rows.length >= 3) return json(429, { error: "too_many" });
@@ -173,8 +175,9 @@ exports.handler = async (event) => {
   let catalog = [];
   try {
     const pr = await fetch(SB + "/rest/v1/products?select=id,kind,price,name_it,name_en,variants,options,production_days,image_url&active=eq.true", { headers: { apikey: ANON } }).then(r => r.json());
+    if (!Array.isArray(pr)) console.error("[richiesta] risposta catalogo inattesa:", JSON.stringify(pr).slice(0, 300));
     catalog = Array.isArray(pr) ? pr : [];
-  } catch (e) { return json(500, { error: "catalog_unavailable" }); }
+  } catch (e) { console.error("[richiesta] catalogo non leggibile:", e && e.message); return json(500, { error: "catalog_unavailable" }); }
 
   const rawItems = Array.isArray(input.items) ? input.items.slice(0, 20) : [];
   if (!rawItems.length) return json(400, { error: "empty_cart" });
@@ -231,12 +234,12 @@ exports.handler = async (event) => {
     try {
       const r = await fetch(SB + "/rest/v1/orders", {
         method: "POST",
-        headers: { apikey: SERVICE, Authorization: "Bearer " + SERVICE, "Content-Type": "application/json", Prefer: "return=minimal" },
+        headers: { apikey: SERVICE, "Content-Type": "application/json", Prefer: "return=minimal" },
         body: JSON.stringify(row)
       });
       if (r.ok) saved = row.code;
-      else if (r.status !== 409) return json(500, { error: "request_save_failed" });
-    } catch (e) { return json(500, { error: "request_save_failed" }); }
+      else if (r.status !== 409) { const t = await r.text().catch(() => ""); console.error("[richiesta] salvataggio fallito:", r.status, t.slice(0, 600)); return json(500, { error: "request_save_failed", detail: r.status + " " + t.slice(0, 200) }); }
+    } catch (e) { console.error("[richiesta] salvataggio fallito:", e && e.message); return json(500, { error: "request_save_failed" }); }
   }
   if (!saved) return json(500, { error: "request_save_failed" });
 
